@@ -22,7 +22,7 @@ export default function ContactPage() {
           <span className="section-label" style={{ color: 'var(--cyan)' }}>Start a Project</span>
           <h1 className="page-hero__title">Contact Us</h1>
           <p className="page-hero__desc">
-            Open for all projects — tell us about your Mobile App, Web App, SAP, ERP, .NET,
+            Open for all projects — tell us about your Mobile App, Web App, SAP, Oracle, ERP, .NET,
             ServiceNow, Cloud, or BPO requirement and our engineering team will connect right away.
           </p>
         </div>

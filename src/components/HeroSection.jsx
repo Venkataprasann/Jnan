@@ -6,7 +6,7 @@ import './HeroSection.css';
 const DESKTOP_CHIPS = [
   { label: 'Mobile & Web Apps', color: 'cyan', pos: 1 },
   { label: 'SAP S/4HANA', color: 'teal', pos: 2 },
-  { label: 'ERP Systems', color: 'purple', pos: 3 },
+  { label: 'Oracle & ERP', color: 'purple', pos: 3 },
   { label: '.NET & Java', color: 'cyan', pos: 4 },
   { label: 'ServiceNow', color: 'teal', pos: 5 },
   { label: 'Cloud & AI', color: 'purple', pos: 6 },
@@ -153,7 +153,7 @@ export default function HeroSection() {
 
           {/* Floating chips */}
           <span className="hero__m-chip hero__m-chip--1">Web & Mobile</span>
-          <span className="hero__m-chip hero__m-chip--2">SAP & ERP</span>
+          <span className="hero__m-chip hero__m-chip--2">SAP & Oracle</span>
           <span className="hero__m-chip hero__m-chip--3">.NET & Cloud</span>
           <span className="hero__m-chip hero__m-chip--4">ServiceNow</span>
 

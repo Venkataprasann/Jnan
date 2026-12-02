@@ -117,9 +117,10 @@ export default function AboutPage() {
               </p>
               <p style={{ marginTop: '1rem' }}>
                 Our capabilities span full-stack Web and Mobile applications, enterprise SAP
-                (S/4HANA, ECC, BW4/HANA, GRC), ERP Systems (ERPNext, Odoo, custom ERPs), .NET
-                Solutions, ServiceNow ITSM/ITOM workflows, Cloud infrastructure (AWS, Azure, GCP),
-                Data Analytics, Cybersecurity, and BPO operations.
+                (S/4HANA, ECC, BW4/HANA, GRC), Oracle Projects (Fusion Cloud, EBS, APEX), ERP
+                Systems (ERPNext, Odoo, custom ERPs), .NET Solutions, ServiceNow ITSM/ITOM
+                workflows, Cloud infrastructure (AWS, Azure, GCP), Data Analytics, Cybersecurity,
+                and BPO operations.
               </p>
               <p style={{ marginTop: '1rem' }}>
                 From initial discovery and architecture design through deployment and ongoing

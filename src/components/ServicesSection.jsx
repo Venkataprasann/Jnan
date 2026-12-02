@@ -14,8 +14,8 @@ export default function ServicesSection() {
             Turning Ideas into Powerful Digital Solutions
           </h2>
           <p className="section-desc">
-            From custom mobile and web platforms to enterprise SAP, ERP, .NET, ServiceNow, Cloud,
-            and BPO operations — we are open for all projects and built to deliver at any scale.
+            From custom mobile and web platforms to enterprise SAP, Oracle, ERP, .NET, ServiceNow,
+            Cloud, and BPO operations — we are open for all projects and built to deliver at any scale.
           </p>
           <div className="services__open-pill">
             <Sparkles size={14} strokeWidth={2.2} />

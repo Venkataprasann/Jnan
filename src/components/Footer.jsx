@@ -13,7 +13,7 @@ const NAV_LINKS = [
 
 const SERVICES = [
   { label: 'Mobile & Web Apps', to: '/services#mobile-apps' },
-  { label: 'SAP & ERP Systems', to: '/services#sap-solutions' },
+  { label: 'SAP, Oracle & ERP', to: '/services#sap-solutions' },
   { label: '.NET & ServiceNow', to: '/services#dotnet-solutions' },
   { label: 'Cloud, AI & BPO', to: '/services#other-domains' },
 ];
@@ -46,7 +46,7 @@ export default function Footer() {
             <p className="footer__tagline">{COMPANY_INFO.tagline}</p>
             <p className="footer__desc">
               Your trusted software development partner — delivering end-to-end Mobile, Web,
-              SAP, ERP, .NET, ServiceNow, Cloud, and BPO solutions. Open for all projects.
+              SAP, Oracle, ERP, .NET, ServiceNow, Cloud, and BPO solutions. Open for all projects.
             </p>
             <div className="footer__social" aria-label="Social media links">
               {SOCIAL.map(({ icon: Icon, label, href }) => (
@@ -111,7 +111,7 @@ export default function Footer() {
               <li>
                 <MapPin size={15} strokeWidth={1.75} />
                 <span>
-                  Saroja Tower, 33, Hosur Rd,<br />Adugodi, Bengaluru – 560030
+                  2nd floor, Saroja Tower, 33, Hosur Rd,<br />Post, Adugodi, Bengaluru, Karnataka 560030
                 </span>
               </li>
             </ul>

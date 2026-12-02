@@ -16,7 +16,7 @@ export default function CTASection() {
             Partner with Jnan-Vexa Technologies for Your Next Project.
           </h2>
           <p className="cta-section__desc">
-            Available and open for projects across Mobile &amp; Web Apps, SAP, ERP, .NET,
+            Available and open for projects across Mobile &amp; Web Apps, SAP, Oracle, ERP, .NET,
             ServiceNow, Cloud, Analytics, and BPO — let&apos;s turn your vision into reality.
           </p>
           <div className="cta-section__actions">

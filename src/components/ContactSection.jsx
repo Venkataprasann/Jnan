@@ -75,7 +75,7 @@ export default function ContactSection() {
     const body = encodeURIComponent(
       `Name: ${form.name}\nEmail: ${form.email}\nPhone: ${form.phone}\nService Interested In: ${form.service}\n\nMessage:\n${form.message}`
     );
-    window.location.href = `mailto:jnanvexatechnologies@gmail.com?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:${COMPANY_INFO.email}?subject=${subject}&body=${body}`;
     setSubmitted(true);
   };
 
@@ -109,7 +109,7 @@ export default function ContactSection() {
           </h2>
           <p className="section-desc">
             Ready to start your next software project? Share your requirements across Web, Mobile,
-            SAP, ERP, .NET, ServiceNow, Cloud, or BPO — our team will respond promptly.
+            SAP, Oracle, ERP, .NET, ServiceNow, Cloud, or BPO — our team will respond promptly.
           </p>
         </div>
 

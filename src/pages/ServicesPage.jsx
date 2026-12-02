@@ -16,7 +16,7 @@ import './ITServicesPage.css';
 const FILTER_TABS = [
   { key: 'all', label: 'All Services (8)' },
   { key: 'web-mobile', label: 'Web & Mobile Apps' },
-  { key: 'enterprise', label: 'SAP · ERP · ServiceNow' },
+  { key: 'enterprise', label: 'SAP · Oracle · ERP · ServiceNow' },
   { key: 'cloud-dotnet', label: '.NET Solutions' },
   { key: 'bpo-cloud', label: 'Cloud · AI · BPO' },
 ];
@@ -172,11 +172,11 @@ export default function ServicesPage() {
           </span>
           <h1 className="page-hero__title">Turning Ideas into Powerful Digital Solutions</h1>
           <p className="page-hero__desc">
-            Open for all projects — from custom Mobile and Web apps to enterprise SAP, ERP, .NET,
-            ServiceNow, Cloud, Analytics, and BPO services.
+            Open for all projects — from custom Mobile and Web apps to enterprise SAP, Oracle, ERP,
+            .NET, ServiceNow, Cloud, Analytics, and BPO services.
           </p>
           <div className="its-hero-badges">
-            {['Mobile & Web', 'SAP S/4HANA & ECC', 'ERP Systems', '.NET & ServiceNow', 'Cloud & BPO'].map((b) => (
+            {['Mobile & Web', 'SAP & Oracle', 'ERP Systems', '.NET & ServiceNow', 'Cloud & BPO'].map((b) => (
               <span key={b} className="its-hero-badge">{b}</span>
             ))}
           </div>

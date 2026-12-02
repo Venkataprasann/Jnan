@@ -20,7 +20,7 @@ const PILLARS = [
     icon: Code2,
     color: 'teal',
     title: 'Open for All Projects',
-    desc: 'From startup MVPs and custom web/mobile apps to enterprise SAP, ERP, .NET, ServiceNow, and BPO engagements.',
+    desc: 'From startup MVPs and custom web/mobile apps to enterprise SAP, Oracle, ERP, .NET, ServiceNow, and BPO engagements.',
   },
 ];
 
@@ -40,9 +40,9 @@ export default function AboutSection() {
               built to engineer reliable, scalable digital solutions for businesses of every size.
             </p>
             <p className="about__desc about__desc--mt">
-              Whether you need custom web and mobile applications, enterprise SAP or ERP systems,
-              .NET and ServiceNow workflows, cloud modernization, or dedicated BPO support — our
-              team is ready to build, innovate, and scale alongside you.
+              Whether you need custom web and mobile applications, enterprise SAP, Oracle, or ERP
+              systems, .NET and ServiceNow workflows, cloud modernization, or dedicated BPO support —
+              our team is ready to build, innovate, and scale alongside you.
             </p>
             <Link to="/about" className="btn btn-outline about__cta">
               About Our Company

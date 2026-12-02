@@ -17,8 +17,8 @@ const DOMAIN_MATRIX = [
   {
     icon: Briefcase,
     color: 'purple',
-    title: 'Enterprise Platforms (SAP & ERP)',
-    items: ['SAP S/4HANA & ECC', 'SAP SD · MM · FI · CO · PP · QM · PM', 'SAP BW4/HANA & Analytics', 'SAP GRC Security', 'ERPNext & Odoo', 'Custom ERP Automation'],
+    title: 'Enterprise Platforms (SAP, Oracle & ERP)',
+    items: ['SAP S/4HANA & ECC', 'SAP SD · MM · FI · CO · PP · QM · PM', 'Oracle Fusion Cloud, EBS & APEX', 'Oracle Database & Analytics', 'ERPNext & Odoo', 'Custom ERP Automation'],
   },
   {
     icon: Cloud,
@@ -67,8 +67,8 @@ export default function TechnologiesPage() {
           </span>
           <h1 className="page-hero__title">Modern Stack. Enterprise Reliability.</h1>
           <p className="page-hero__desc">
-            From React, Node.js, Python, and Flutter to SAP, .NET, Java, ServiceNow, Azure, and
-            AWS — our engineers build future-proof software open for every project type.
+            From React, Node.js, Python, and Flutter to SAP, Oracle, .NET, Java, ServiceNow, Azure,
+            and AWS — our engineers build future-proof software open for every project type.
           </p>
         </div>
       </section>
