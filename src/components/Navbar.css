@@ -23,6 +23,7 @@
 .navbar__container {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 1.25rem;
 }
 
@@ -280,8 +281,8 @@
 }
 
 /* ── Responsive Breakpoints ── */
-@media (max-width: 1150px) {
+@media (max-width: 900px) {
   .navbar__nav { display: none; }
   .navbar__cta { display: none; }
-  .navbar__hamburger { display: flex; }
+  .navbar__hamburger { display: flex; margin-left: auto; }
 }

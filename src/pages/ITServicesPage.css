@@ -76,7 +76,40 @@
 /* Section */
 .its-section { background: var(--white); }
 
-.its-section__header { margin-bottom: 2.5rem; }
+.its-section__header { margin-bottom: 1.75rem; }
+
+/* Interactive Category Filter Tabs */
+.its-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 2.25rem;
+}
+
+.its-filter-btn {
+  padding: 0.55rem 1.15rem;
+  border-radius: 50px;
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--body-text);
+  background: var(--bg-light);
+  border: 1px solid var(--border);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.its-filter-btn:hover {
+  color: var(--navy);
+  border-color: var(--navy);
+}
+
+.its-filter-btn.active {
+  background: var(--navy-dark);
+  color: var(--cyan);
+  border-color: var(--navy-dark);
+  box-shadow: 0 4px 14px rgba(6, 19, 47, 0.16);
+}
 
 /* Cards */
 .its-cards {

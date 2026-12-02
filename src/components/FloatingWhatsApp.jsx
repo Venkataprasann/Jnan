@@ -1,11 +1,10 @@
 import { MessageCircle } from 'lucide-react';
+import { WHATSAPP_NUMBER } from '../data/companyData';
 import './FloatingWhatsApp.css';
-
-const WHATSAPP_NUMBER = '918861788812';
 
 export default function FloatingWhatsApp() {
   const message = encodeURIComponent(
-    'Hello! I would like to know more about Jnan-Vexa Technologies\' services.'
+    'Hello Jnan-Vexa Technologies! I would like to discuss a software development project.'
   );
 
   return (
@@ -18,7 +17,7 @@ export default function FloatingWhatsApp() {
     >
       <span className="floating-wa__pulse" aria-hidden="true" />
       <MessageCircle size={26} strokeWidth={2} />
-      <span className="floating-wa__label">Chat with us</span>
+      <span className="floating-wa__label">Start a Project</span>
     </a>
   );
 }

@@ -1,20 +1,21 @@
 import { Link } from 'react-router-dom';
 import { Mail, Phone, MapPin, Globe, MessageCircle, Share2, Users, Video } from 'lucide-react';
+import { COMPANY_INFO } from '../data/companyData';
 import './Footer.css';
 
 const NAV_LINKS = [
   { label: 'Home', to: '/' },
   { label: 'About Us', to: '/about' },
-  { label: 'Training Courses', to: '/training' },
-  { label: 'Consultancy', to: '/consultancy' },
-  { label: 'IT Services', to: '/it-services' },
+  { label: 'Services', to: '/services' },
+  { label: 'Technologies', to: '/technologies' },
   { label: 'Contact Us', to: '/contact' },
 ];
 
-const VERTICALS = [
-  'Training & Education',
-  'Professional Consultancy',
-  'Technology Services',
+const SERVICES = [
+  { label: 'Mobile & Web Apps', to: '/services#mobile-apps' },
+  { label: 'SAP & ERP Systems', to: '/services#sap-solutions' },
+  { label: '.NET & ServiceNow', to: '/services#dotnet-solutions' },
+  { label: 'Cloud, AI & BPO', to: '/services#other-domains' },
 ];
 
 const SOCIAL = [
@@ -25,8 +26,10 @@ const SOCIAL = [
   { icon: Video, label: 'YouTube', href: '#' },
 ];
 
+const CURRENT_YEAR = new Date().getFullYear();
+
 export default function Footer() {
-  const year = new Date().getFullYear();
+  const year = CURRENT_YEAR;
 
   return (
     <footer className="footer" role="contentinfo">
@@ -40,10 +43,10 @@ export default function Footer() {
                 <small>Technologies</small>
               </span>
             </Link>
-            <p className="footer__tagline">Learn · Build · Grow Together</p>
+            <p className="footer__tagline">{COMPANY_INFO.tagline}</p>
             <p className="footer__desc">
-              Empowering individuals and businesses through technology training,
-              professional consultancy and innovative digital solutions.
+              Your trusted software development partner — delivering end-to-end Mobile, Web,
+              SAP, ERP, .NET, ServiceNow, Cloud, and BPO solutions. Open for all projects.
             </p>
             <div className="footer__social" aria-label="Social media links">
               {SOCIAL.map(({ icon: Icon, label, href }) => (
@@ -59,9 +62,6 @@ export default function Footer() {
                 </a>
               ))}
             </div>
-            <p className="footer__social-note">
-              [Update social media links after official profiles are created]
-            </p>
           </div>
 
           {/* Navigation */}
@@ -76,13 +76,13 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Verticals */}
+          {/* Services */}
           <div className="footer__col">
             <h3 className="footer__col-heading">Our Services</h3>
             <ul className="footer__links">
-              {VERTICALS.map((v) => (
-                <li key={v}>
-                  <span className="footer__link footer__link--plain">{v}</span>
+              {SERVICES.map(({ label, to }) => (
+                <li key={label}>
+                  <Link to={to} className="footer__link">{label}</Link>
                 </li>
               ))}
             </ul>
@@ -95,15 +95,17 @@ export default function Footer() {
               <li>
                 <Mail size={15} strokeWidth={1.75} />
                 <span>
-                  <a href="mailto:jnanvexatechnologies@gmail.com" style={{color:'inherit'}}>
-                    jnanvexatechnologies@gmail.com
+                  <a href={`mailto:${COMPANY_INFO.email}`} style={{ color: 'inherit' }}>
+                    {COMPANY_INFO.email}
                   </a>
                 </span>
               </li>
               <li>
                 <Phone size={15} strokeWidth={1.75} />
                 <span>
-                  <a href="tel:+918861788812" style={{color:'inherit'}}>+91 88617 88812</a>
+                  <a href={COMPANY_INFO.phoneHref} style={{ color: 'inherit' }}>
+                    {COMPANY_INFO.phone}
+                  </a>
                 </span>
               </li>
               <li>
@@ -119,11 +121,10 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="footer__bottom">
           <p className="footer__copy">
-            &copy; {year} Jnan-Vexa Technologies Private Limited. All Rights Reserved.
+            &copy; {year} {COMPANY_INFO.name}. All Rights Reserved.
           </p>
           <p className="footer__legal">
-            {/* Privacy Policy and Terms & Conditions links will be added when pages are created */}
-            CIN: [Registration Number — Add when available]
+            End-to-End Software Solutions · Open for All Projects
           </p>
         </div>
       </div>

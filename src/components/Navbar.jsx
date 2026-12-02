@@ -7,9 +7,7 @@ const NAV_LINKS = [
   { label: 'Home', to: '/' },
   { label: 'About Us', to: '/about' },
   { label: 'Services', to: '/services' },
-  { label: 'Training', to: '/training' },
-  { label: 'Consultancy', to: '/consultancy' },
-  { label: 'IT Services', to: '/it-services' },
+  { label: 'Technologies', to: '/technologies' },
   { label: 'Contact', to: '/contact' },
 ];
 
@@ -81,7 +79,7 @@ export default function Navbar() {
         </nav>
 
         <Link to="/contact" className="btn btn-primary navbar__cta">
-          Get in Touch
+          Start a Project
         </Link>
 
         <button
@@ -149,11 +147,11 @@ export default function Navbar() {
             onClick={() => setMenuOpen(false)}
             style={{ width: '100%', justifyContent: 'center' }}
           >
-            Get in Touch
+            Start a Project
           </Link>
         </div>
 
-        <p className="navbar__mobile-footer">Learn · Build · Grow Together</p>
+        <p className="navbar__mobile-footer">Build · Innovate · Scale</p>
       </div>
     </header>
   );

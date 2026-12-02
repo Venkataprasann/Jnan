@@ -1,37 +1,28 @@
 import { useState } from 'react';
 import { Mail, Phone, MapPin, MessageCircle, Send, ChevronDown } from 'lucide-react';
+import { COMPANY_INFO, SERVICE_OPTIONS, WHATSAPP_NUMBER } from '../data/companyData';
 import './ContactSection.css';
-
-const SERVICE_OPTIONS = [
-  'Training Courses',
-  'Professional Consultancy',
-  'Web Application Development',
-  'Mobile Application Development',
-  'Custom Projects',
-  'Business Support (BPO)',
-  'Other',
-];
 
 const CONTACT_INFO = [
   {
     icon: Mail,
     label: 'Email',
-    value: 'jnanvexatechnologies@gmail.com',
-    href: 'mailto:jnanvexatechnologies@gmail.com',
+    value: COMPANY_INFO.email,
+    href: `mailto:${COMPANY_INFO.email}`,
     note: null,
   },
   {
     icon: Phone,
     label: 'Phone',
-    value: '+91 88617 88812',
-    href: 'tel:+918861788812',
+    value: COMPANY_INFO.phone,
+    href: COMPANY_INFO.phoneHref,
     note: null,
   },
   {
     icon: MapPin,
     label: 'Address',
-    value: 'Saroja Tower, 33, Hosur Rd, Adugodi, Bengaluru, Karnataka 560030',
-    href: 'https://maps.google.com/?q=Saroja+Tower,33+Hosur+Rd,Adugodi,Bengaluru,Karnataka+560030',
+    value: COMPANY_INFO.address,
+    href: COMPANY_INFO.mapsUrl,
     note: null,
   },
 ];
@@ -114,11 +105,11 @@ export default function ContactSection() {
         <div className="contact__header">
           <span className="section-label">Get in Touch</span>
           <h2 className="section-heading" id="contact-heading">
-            Let's Start a Conversation
+            Let&apos;s Build Together
           </h2>
           <p className="section-desc">
-            Have a question about our training programs, consultancy services or technology solutions?
-            Get in touch with our team.
+            Ready to start your next software project? Share your requirements across Web, Mobile,
+            SAP, ERP, .NET, ServiceNow, Cloud, or BPO — our team will respond promptly.
           </p>
         </div>
 
@@ -250,8 +241,8 @@ export default function ContactSection() {
               </button>
 
               <p className="contact__note">
-                * This form opens your email client with a pre-filled message.
-                We'll connect a backend submission system soon.
+                * Submitting opens your email client with your pre-filled project brief addressed to{' '}
+                {COMPANY_INFO.email}.
               </p>
             </form>
           </div>
@@ -287,7 +278,7 @@ export default function ContactSection() {
 
               {/* WhatsApp */}
               <a
-                href="https://wa.me/918861788812?text=Hello%2C%20I%27m%20interested%20in%20your%20services."
+                href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hello Jnan-Vexa Technologies! I would like to discuss a software project.')}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="contact__whatsapp"
@@ -301,9 +292,6 @@ export default function ContactSection() {
                   <small>Quick response on WhatsApp</small>
                 </span>
               </a>
-              <p className="contact__whatsapp-note">
-                [Replace WhatsApp number in code after official number is confirmed]
-              </p>
             </div>
           </div>
         </div>

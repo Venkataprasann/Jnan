@@ -1,44 +1,24 @@
+import { DEV_PROCESS } from '../data/companyData';
 import './HowWeWorkSection.css';
-
-const STEPS = [
-  {
-    num: '01',
-    title: 'Understand',
-    desc: 'Understand your learning goals, career ambitions or business requirements.',
-  },
-  {
-    num: '02',
-    title: 'Plan',
-    desc: 'Create a suitable training, consultancy or technology solution.',
-  },
-  {
-    num: '03',
-    title: 'Execute',
-    desc: 'Work with dedication, expertise and a structured approach.',
-  },
-  {
-    num: '04',
-    title: 'Grow',
-    desc: 'Deliver meaningful outcomes and build long-term relationships.',
-  },
-];
 
 export default function HowWeWorkSection() {
   return (
     <section className="howwework section" id="how-we-work" aria-labelledby="hww-heading">
       <div className="container">
         <div className="howwework__header">
-          <span className="section-label">Our Process</span>
+          <span className="section-label">Our Development Process</span>
           <h2 className="section-heading" id="hww-heading">
-            Simple Steps. Meaningful Results.
+            From Idea to Production — Seamless Execution
           </h2>
+          <p className="section-desc">
+            A transparent, agile software delivery lifecycle designed to ship quality solutions on time.
+          </p>
         </div>
 
         <div className="howwework__steps">
-          {STEPS.map((step, i) => (
+          {DEV_PROCESS.map((step, i) => (
             <div key={step.num} className={`howwework__step fade-in fade-in-delay-${i + 1}`}>
-              {/* Connector line (shows between steps on desktop) */}
-              {i < STEPS.length - 1 && (
+              {i < DEV_PROCESS.length - 1 && (
                 <div className="howwework__connector" aria-hidden="true" />
               )}
               <div className="howwework__step-num" aria-hidden="true">

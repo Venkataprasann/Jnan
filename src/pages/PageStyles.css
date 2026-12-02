@@ -185,6 +185,10 @@
   gap: 1.125rem;
 }
 
+.about-page__values-grid--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
 .about-value {
   background: var(--bg-light);
   border-radius: var(--radius-lg);
@@ -244,6 +248,7 @@
    ============================================ */
 @media (max-width: 1024px) {
   .about-page__values-grid { grid-template-columns: repeat(2, 1fr); }
+  .about-page__values-grid--3 { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 900px) {
@@ -254,7 +259,8 @@
 @media (max-width: 640px) {
   .page-hero { padding: 5.5rem 0 2.5rem; }
 
-  .about-page__values-grid { grid-template-columns: 1fr; }
+  .about-page__values-grid,
+  .about-page__values-grid--3 { grid-template-columns: 1fr; }
 
   .about-page__mv-card { padding: 1.5rem; }
 }

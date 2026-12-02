@@ -1,25 +1,60 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  BookOpen, TrendingUp, Code2, ArrowRight,
-  Target, Users, Lightbulb, Heart,
-  Globe2, Rocket, Shield, Award
+  Rocket, Users, ShieldCheck, Layers3,
+  ArrowRight, Code2, Cpu, RefreshCw
 } from 'lucide-react';
 import CTASection from '../components/CTASection';
+import { COMPANY_INFO } from '../data/companyData';
 import { useFadeIn } from '../hooks/useFadeIn';
 import './PageStyles.css';
 
-const MILESTONES = [
-  { icon: Globe2, color: 'cyan', label: 'Technology-Driven', desc: 'Leveraging modern technology for every solution we deliver.' },
-  { icon: Rocket, color: 'purple', label: 'Innovation-Focused', desc: 'Always exploring new approaches to stay ahead.' },
-  { icon: Shield, color: 'teal', label: 'Trustworthy Partner', desc: 'Building long-term relationships through reliable delivery.' },
-  { icon: Award, color: 'cyan', label: 'Quality-First', desc: 'Never compromising on the quality of training or solutions.' },
+const CORE_VALUES = [
+  {
+    icon: Rocket,
+    color: 'cyan',
+    label: 'Innovative Solutions',
+    desc: 'Engineering modern software using current cloud, AI, web, mobile, and enterprise architectures.',
+  },
+  {
+    icon: Users,
+    color: 'purple',
+    label: 'Dedicated Expert Team',
+    desc: 'Specialists across React, Node.js, Python, .NET, SAP, Java, ServiceNow, and Flutter.',
+  },
+  {
+    icon: ShieldCheck,
+    color: 'teal',
+    label: 'On-Time Delivery',
+    desc: 'Disciplined agile sprints, milestone visibility, and rigorous QA from kickoff to launch.',
+  },
+  {
+    icon: Layers3,
+    color: 'cyan',
+    label: 'Scalable Architecture',
+    desc: 'Production-grade systems built to handle enterprise workloads and future business growth.',
+  },
 ];
 
-const FEATURES = [
-  { icon: BookOpen, color: 'cyan', title: 'Learn', desc: 'Build industry-relevant skills through practical, career-focused training.' },
-  { icon: TrendingUp, color: 'teal', title: 'Grow', desc: 'Get professional guidance, career assistance and global opportunities.' },
-  { icon: Code2, color: 'purple', title: 'Build', desc: 'Transform ideas into scalable digital products and business solutions.' },
+const IDENTITY_PILLARS = [
+  {
+    icon: Code2,
+    color: 'cyan',
+    title: 'Build',
+    desc: 'Clean, modular, production-ready engineering for custom software, enterprise ERPs, and web/mobile apps.',
+  },
+  {
+    icon: Cpu,
+    color: 'purple',
+    title: 'Innovate',
+    desc: 'Modernizing business workflows with cloud platforms, ServiceNow automation, and intelligent analytics.',
+  },
+  {
+    icon: RefreshCw,
+    color: 'teal',
+    title: 'Scale',
+    desc: 'Long-term maintenance, performance engineering, and BPO support that grows seamlessly with your business.',
+  },
 ];
 
 export default function AboutPage() {
@@ -39,33 +74,27 @@ export default function AboutPage() {
         </div>
         <div className="container page-hero__content">
           <span className="section-label" style={{ color: 'var(--cyan)' }}>About Jnan-Vexa</span>
-          <h1 className="page-hero__title">Who We Are</h1>
+          <h1 className="page-hero__title">Your Trusted Software Development Partner</h1>
           <p className="page-hero__desc">
-            A technology-driven company committed to empowering individuals, supporting career growth
-            and delivering innovative digital solutions.
+            {COMPANY_INFO.heroSubheadline} — A dedicated software engineering and enterprise IT
+            services company open for all projects.
           </p>
         </div>
       </section>
 
-      {/* Mission & Vision */}
+      {/* Vision & Mission */}
       <section className="section">
         <div className="container">
           <div className="about-page__mv-grid">
             <div className="about-page__mv-card about-page__mv-card--mission fade-in">
-              <span className="about-page__mv-label">Our Mission</span>
-              <h2>What Drives Us</h2>
-              <p>
-                To empower individuals, students, professionals and businesses through technology education,
-                career guidance and innovative digital solutions.
-              </p>
+              <span className="about-page__mv-label">Our Vision</span>
+              <h2>Global Software Innovation</h2>
+              <p>{COMPANY_INFO.vision}</p>
             </div>
             <div className="about-page__mv-card about-page__mv-card--vision fade-in fade-in-delay-2">
-              <span className="about-page__mv-label about-page__mv-label--purple">Our Vision</span>
-              <h2>Where We're Headed</h2>
-              <p>
-                To become a trusted technology and professional development partner, helping people
-                learn new skills, achieve global opportunities and transform ideas into successful digital solutions.
-              </p>
+              <span className="about-page__mv-label about-page__mv-label--purple">Our Mission</span>
+              <h2>Empowering Digital Businesses</h2>
+              <p>{COMPANY_INFO.mission}</p>
             </div>
           </div>
         </div>
@@ -76,31 +105,34 @@ export default function AboutPage() {
         <div className="container">
           <div className="about-page__story">
             <div className="about-page__story-content fade-in">
-              <span className="section-label">Our Story</span>
+              <span className="section-label">Who We Are</span>
               <h2 className="section-heading">
-                Building the Future, One Skill at a Time
+                End-to-End Software Solutions, Open for All Projects
               </h2>
               <p>
-                Jnan-Vexa Technologies Private Limited is a technology-driven company committed to
-                empowering individuals, supporting career growth and delivering innovative digital solutions.
+                <strong>{COMPANY_INFO.name}</strong> is a pure-play software development and
+                enterprise IT partner headquartered in Bengaluru. We collaborate with startups,
+                growing businesses, and global enterprises to design, build, and maintain dependable
+                software systems.
               </p>
               <p style={{ marginTop: '1rem' }}>
-                Through our three core business verticals – Training, Consultancy and Technology Services –
-                we help students develop future-ready skills, professionals explore global opportunities
-                and businesses turn their ideas into powerful digital solutions.
+                Our capabilities span full-stack Web and Mobile applications, enterprise SAP
+                (S/4HANA, ECC, BW4/HANA, GRC), ERP Systems (ERPNext, Odoo, custom ERPs), .NET
+                Solutions, ServiceNow ITSM/ITOM workflows, Cloud infrastructure (AWS, Azure, GCP),
+                Data Analytics, Cybersecurity, and BPO operations.
               </p>
               <p style={{ marginTop: '1rem' }}>
-                The brand name <strong>Jnan-Vexa</strong> reflects our core belief: Jnan (Knowledge) combined with Vexa
-                (Innovation and Excellence) represents our commitment to delivering knowledge-led,
-                innovation-driven solutions.
+                From initial discovery and architecture design through deployment and ongoing
+                support, we operate as an extension of your team — turning ideas into powerful
+                digital solutions.
               </p>
               <Link to="/services" className="btn btn-outline" style={{ marginTop: '1.5rem' }}>
-                Discover Our Services <ArrowRight size={16} />
+                Explore Our Services <ArrowRight size={16} />
               </Link>
             </div>
 
             <div className="about-page__features fade-in fade-in-delay-2">
-              {FEATURES.map(({ icon: Icon, color, title, desc }) => (
+              {IDENTITY_PILLARS.map(({ icon: Icon, color, title, desc }) => (
                 <div key={title} className={`about-feature about-feature--${color}`}>
                   <div className={`about-feature__icon about-feature__icon--${color}`}>
                     <Icon size={22} strokeWidth={1.75} />
@@ -116,15 +148,15 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Values */}
+      {/* Core Strengths */}
       <section className="section">
         <div className="container">
           <div className="about-page__values-header">
-            <span className="section-label">What We Stand For</span>
-            <h2 className="section-heading">Our Core Values</h2>
+            <span className="section-label">What Drives Delivery</span>
+            <h2 className="section-heading">Built on Engineering Excellence</h2>
           </div>
           <div className="about-page__values-grid">
-            {MILESTONES.map(({ icon: Icon, color, label, desc }, i) => (
+            {CORE_VALUES.map(({ icon: Icon, color, label, desc }, i) => (
               <div key={label} className={`about-value fade-in fade-in-delay-${i + 1}`}>
                 <div className={`about-value__icon about-value__icon--${color}`}>
                   <Icon size={24} strokeWidth={1.75} />
@@ -137,19 +169,27 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Tagline section */}
+      {/* Tagline Section */}
       <section className="section" style={{ background: 'var(--bg-light)' }}>
         <div className="container">
           <div className="about-page__tagline fade-in">
             <h2 className="about-page__tagline-text">
-              Learn <span className="about-page__tagline-dot">·</span>{' '}
-              Build <span className="about-page__tagline-dot">·</span>{' '}
-              Grow Together
+              Build <span className="about-page__tagline-dot">|</span>{' '}
+              Innovate <span className="about-page__tagline-dot">|</span>{' '}
+              Scale
             </h2>
-            <p>This is more than a tagline — it's our promise to every individual and business we serve.</p>
-            <Link to="/contact" className="btn btn-primary" style={{ marginTop: '1.5rem' }}>
-              Get in Touch <ArrowRight size={16} />
-            </Link>
+            <p>
+              Ready to partner with Jnan-Vexa Technologies for your next project? Let&apos;s build
+              together.
+            </p>
+            <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center', marginTop: '1rem' }}>
+              <Link to="/contact" className="btn btn-primary">
+                Contact Us <ArrowRight size={16} />
+              </Link>
+              <Link to="/technologies" className="btn btn-outline">
+                View Tech Stack
+              </Link>
+            </div>
           </div>
         </div>
       </section>

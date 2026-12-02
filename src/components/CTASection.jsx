@@ -11,17 +11,17 @@ export default function CTASection() {
       </div>
       <div className="container">
         <div className="cta-section__content">
-          <span className="cta-section__label">Ready to Get Started?</span>
+          <span className="cta-section__label">Let&apos;s Build Together</span>
           <h2 className="cta-section__heading" id="cta-heading">
-            Ready to Learn, Grow or Build Something Amazing?
+            Partner with Jnan-Vexa Technologies for Your Next Project.
           </h2>
           <p className="cta-section__desc">
-            Whether you want to upgrade your skills, explore global opportunities or build your
-            next digital solution, Jnan-Vexa Technologies is here to help.
+            Available and open for projects across Mobile &amp; Web Apps, SAP, ERP, .NET,
+            ServiceNow, Cloud, Analytics, and BPO — let&apos;s turn your vision into reality.
           </p>
           <div className="cta-section__actions">
             <Link to="/contact" className="btn btn-primary cta-section__btn-primary">
-              Let's Talk
+              Contact Us
               <ArrowRight size={18} />
             </Link>
             <Link to="/services" className="btn btn-ghost">

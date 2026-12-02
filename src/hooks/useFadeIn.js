@@ -5,29 +5,29 @@ export function useFadeIn() {
   const location = useLocation();
 
   useEffect(() => {
-    // Reset all fade-in elements on route change, then re-observe
+    let observer = null;
     const elements = document.querySelectorAll('.fade-in');
     elements.forEach((el) => el.classList.remove('visible'));
 
     const timer = setTimeout(() => {
-      const observer = new IntersectionObserver(
+      observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
               entry.target.classList.add('visible');
-              observer.unobserve(entry.target);
+              observer?.unobserve(entry.target);
             }
           });
         },
-        { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
+        { threshold: 0.08, rootMargin: '0px 0px -20px 0px' }
       );
 
-      const els = document.querySelectorAll('.fade-in');
-      els.forEach((el) => observer.observe(el));
+      document.querySelectorAll('.fade-in').forEach((el) => observer.observe(el));
+    }, 60);
 
-      return () => observer.disconnect();
-    }, 80);
-
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      observer?.disconnect();
+    };
   }, [location.pathname]);
 }

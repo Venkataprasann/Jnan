@@ -1,25 +1,26 @@
 import { Link } from 'react-router-dom';
-import { BookOpen, TrendingUp, Code2, ArrowRight } from 'lucide-react';
+import { Eye, Target, Code2, ArrowRight } from 'lucide-react';
+import { COMPANY_INFO } from '../data/companyData';
 import './AboutSection.css';
 
-const FEATURES = [
+const PILLARS = [
   {
-    icon: BookOpen,
+    icon: Eye,
     color: 'cyan',
-    title: 'Learn',
-    desc: 'Build industry-relevant skills through practical, career-focused training.',
+    title: 'Our Vision',
+    desc: COMPANY_INFO.vision,
   },
   {
-    icon: TrendingUp,
-    color: 'teal',
-    title: 'Grow',
-    desc: 'Get professional guidance, career assistance and global opportunities.',
+    icon: Target,
+    color: 'purple',
+    title: 'Our Mission',
+    desc: COMPANY_INFO.mission,
   },
   {
     icon: Code2,
-    color: 'purple',
-    title: 'Build',
-    desc: 'Transform ideas into scalable digital products and business solutions.',
+    color: 'teal',
+    title: 'Open for All Projects',
+    desc: 'From startup MVPs and custom web/mobile apps to enterprise SAP, ERP, .NET, ServiceNow, and BPO engagements.',
   },
 ];
 
@@ -32,26 +33,26 @@ export default function AboutSection() {
           <div className="about__content">
             <span className="section-label">Who We Are</span>
             <h2 className="section-heading" id="about-heading">
-              Building the Future,<br />One Skill at a Time
+              Your Trusted Software<br />Development Partner
             </h2>
             <p className="about__desc">
-              Jnan-Vexa Technologies Private Limited is a technology-driven company committed to
-              empowering individuals, supporting career growth and delivering innovative digital solutions.
+              Jnan-Vexa Technologies Private Limited is an end-to-end software development company
+              built to engineer reliable, scalable digital solutions for businesses of every size.
             </p>
             <p className="about__desc about__desc--mt">
-              Through our three core business verticals – Training, Consultancy and Technology Services –
-              we help students develop future-ready skills, professionals explore global opportunities
-              and businesses turn their ideas into powerful digital solutions.
+              Whether you need custom web and mobile applications, enterprise SAP or ERP systems,
+              .NET and ServiceNow workflows, cloud modernization, or dedicated BPO support — our
+              team is ready to build, innovate, and scale alongside you.
             </p>
-            <Link to="/services" className="btn btn-outline about__cta">
-              Discover Our Services
+            <Link to="/about" className="btn btn-outline about__cta">
+              About Our Company
               <ArrowRight size={18} />
             </Link>
           </div>
 
-          {/* Right feature blocks */}
+          {/* Right Vision & Mission blocks */}
           <div className="about__features">
-            {FEATURES.map(({ icon: Icon, color, title, desc }, i) => (
+            {PILLARS.map(({ icon: Icon, color, title, desc }, i) => (
               <div
                 key={title}
                 className={`about__feature about__feature--${color} fade-in fade-in-delay-${i + 1}`}

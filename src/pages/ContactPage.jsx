@@ -19,11 +19,11 @@ export default function ContactPage() {
           <div className="page-hero__shape page-hero__shape--2" />
         </div>
         <div className="container page-hero__content">
-          <span className="section-label" style={{ color: 'var(--cyan)' }}>Reach Out</span>
+          <span className="section-label" style={{ color: 'var(--cyan)' }}>Start a Project</span>
           <h1 className="page-hero__title">Contact Us</h1>
           <p className="page-hero__desc">
-            Have a question? We'd love to hear from you. Send us a message and
-            our team will get back to you as soon as possible.
+            Open for all projects — tell us about your Mobile App, Web App, SAP, ERP, .NET,
+            ServiceNow, Cloud, or BPO requirement and our engineering team will connect right away.
           </p>
         </div>
       </section>
