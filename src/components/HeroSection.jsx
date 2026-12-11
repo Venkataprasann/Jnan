@@ -1,16 +1,8 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { COMPANY_INFO, HERO_PILLARS } from '../data/companyData';
+import HeroScene3D from './HeroScene3D';
 import './HeroSection.css';
-
-const DESKTOP_CHIPS = [
-  { label: 'Mobile & Web Apps', color: 'cyan', pos: 1 },
-  { label: 'SAP S/4HANA', color: 'teal', pos: 2 },
-  { label: 'Oracle & ERP', color: 'purple', pos: 3 },
-  { label: '.NET & Java', color: 'cyan', pos: 4 },
-  { label: 'ServiceNow', color: 'teal', pos: 5 },
-  { label: 'Cloud & AI', color: 'purple', pos: 6 },
-];
 
 export default function HeroSection() {
   return (
@@ -37,9 +29,14 @@ export default function HeroSection() {
         <div className="hero__accent-line hero__accent-line--2" />
       </div>
 
+      {/* ── Mobile Top 3D Stage ── */}
+      <div className="hero__mobile-visual">
+        <HeroScene3D variant="mobile" />
+      </div>
+
       {/* ── Main Hero Container ── */}
       <div className="container hero__container">
-        {/* Text Content */}
+        {/* Left — Text Content */}
         <div className="hero__content">
           <div className="hero__badge">
             <span className="hero__badge-dot" aria-hidden="true" />
@@ -78,97 +75,13 @@ export default function HeroSection() {
           </div>
         </div>
 
-        {/* ── Right / Top — 3D Logo Stage (Desktop & Tablet) ── */}
-        <div className="hero__visual" aria-hidden="true">
-          <div className="hero__stage">
-            <div className="hero__stage-aura hero__stage-aura--cyan" />
-            <div className="hero__stage-aura hero__stage-aura--purple" />
-
-            <div className="hero__stage-ring hero__stage-ring--1" />
-            <div className="hero__stage-ring hero__stage-ring--2" />
-            <div className="hero__stage-ring hero__stage-ring--3" />
-
-            {/* Flex-centered 3D logo wrapper — never shifts position */}
-            <div className="hero__logo-platform">
-              <img
-                src="/logo-3d-transparent.png"
-                alt="Jnan-Vexa Technologies JV Logo"
-                width={1024}
-                height={512}
-                loading="eager"
-                decoding="sync"
-                className="hero__logo-3d-img"
-              />
-              <div className="hero__logo-ground" />
-            </div>
-
-            {DESKTOP_CHIPS.map(({ label, color, pos }) => (
-              <span
-                key={label}
-                className={`hero__chip hero__chip--${pos} hero__chip--${color}`}
-              >
-                {label}
-              </span>
-            ))}
-
-            <div className="hero__stage-tagline">
-              <span>Build</span>
-              <span className="hero__stage-tagline-sep">|</span>
-              <span>Innovate</span>
-              <span className="hero__stage-tagline-sep">|</span>
-              <span>Scale</span>
-            </div>
-          </div>
+        {/* Right / Tablet Top — Cinematic 3D Pendulum & Tech Stage */}
+        <div className="hero__visual">
+          <HeroScene3D variant="desktop" />
         </div>
       </div>
 
-      {/* ══════════════════════════════════════
-          MOBILE HERO — Strictly Centered 3D Logo
-          ══════════════════════════════════════ */}
-      <div className="hero__mobile-visual" aria-hidden="true">
-        <div className="hero__m-stage">
-          {/* Atmospheric halos */}
-          <div className="hero__m-halo hero__m-halo--outer" />
-          <div className="hero__m-halo hero__m-halo--mid" />
-          <div className="hero__m-halo hero__m-halo--inner" />
-
-          {/* Pulsing scan rings */}
-          <div className="hero__m-ring hero__m-ring--1" />
-          <div className="hero__m-ring hero__m-ring--2" />
-          <div className="hero__m-ring hero__m-ring--3" />
-
-          {/* Rock-solid flex-centered 3D logo */}
-          <div className="hero__m-platform">
-            <img
-              src="/logo-3d-transparent.png"
-              alt="Jnan-Vexa Technologies"
-              width={1024}
-              height={512}
-              loading="eager"
-              decoding="sync"
-              className="hero__m-logo-img"
-            />
-            <div className="hero__m-ground" />
-          </div>
-
-          {/* Floating chips */}
-          <span className="hero__m-chip hero__m-chip--1">Web & Mobile</span>
-          <span className="hero__m-chip hero__m-chip--2">SAP & Oracle</span>
-          <span className="hero__m-chip hero__m-chip--3">.NET & Cloud</span>
-          <span className="hero__m-chip hero__m-chip--4">ServiceNow</span>
-
-          {/* Tagline */}
-          <div className="hero__m-tagline">
-            <span>Build</span>
-            <span className="hero__m-tagline-sep">|</span>
-            <span>Innovate</span>
-            <span className="hero__m-tagline-sep">|</span>
-            <span>Scale</span>
-          </div>
-        </div>
-      </div>
-
-      {/* Bottom wave */}
+      {/* Bottom Wave */}
       <div className="hero__wave" aria-hidden="true">
         <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
           <path d="M0,40 C360,80 720,0 1440,40 L1440,80 L0,80 Z" fill="#F5F8FC" />

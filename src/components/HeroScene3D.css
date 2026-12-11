@@ -1,0 +1,696 @@
+/* ============================================
+   CINEMATIC 3D HERO STAGE
+   Combines Suspended 3D Pendulum JV Emblem,
+   Split Depth Typography & 3D Tech Hardware
+   ============================================ */
+
+.scene3d {
+  --mx: 0;
+  --my: 0;
+  position: relative;
+  width: 100%;
+  height: 520px;
+  border-radius: 28px;
+  overflow: hidden;
+  perspective: 1200px;
+  background: radial-gradient(ellipse 85% 75% at 50% 45%, rgba(12, 33, 86, 0.58) 0%, rgba(5, 14, 38, 0.85) 70%, rgba(4, 10, 28, 0.92) 100%);
+  border: 1px solid rgba(0, 207, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 24px 70px rgba(0, 0, 0, 0.45),
+    0 0 60px rgba(0, 207, 255, 0.08);
+  isolation: isolate;
+}
+
+.scene3d__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Volumetric Top Stage Spotlight */
+.scene3d__spotlight {
+  position: absolute;
+  top: -10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 340px;
+  height: 430px;
+  background: conic-gradient(
+    from 162deg at 50% 0%,
+    transparent 0deg,
+    rgba(0, 207, 255, 0.14) 14deg,
+    rgba(117, 71, 232, 0.11) 20deg,
+    transparent 36deg
+  );
+  filter: blur(18px);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.scene3d__aura {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(65px);
+  pointer-events: none;
+  z-index: 2;
+}
+.scene3d__aura--cyan {
+  width: 260px;
+  height: 260px;
+  top: 32%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(0, 207, 255, 0.24), transparent 70%);
+  animation: auraPulse3d 5s ease-in-out infinite;
+}
+.scene3d__aura--purple {
+  width: 240px;
+  height: 240px;
+  bottom: 10%;
+  left: 52%;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(117, 71, 232, 0.22), transparent 70%);
+  animation: auraPulse3d 6s 1.5s ease-in-out infinite;
+}
+
+/* Subtle 3D Perspective Floor Grid */
+.scene3d__floor-grid {
+  position: absolute;
+  bottom: -40px;
+  left: -15%;
+  right: -15%;
+  height: 200px;
+  background-image:
+    linear-gradient(to right, rgba(0, 207, 255, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 207, 255, 0.12) 1px, transparent 1px);
+  background-size: 42px 42px;
+  transform: rotateX(68deg);
+  transform-origin: center bottom;
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.75) 5%, transparent 88%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ── Massive Split Depth Background Typography (Reel 2 Motif) ── */
+.scene3d__backdrop-type {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1rem;
+  z-index: 3;
+  pointer-events: none;
+  user-select: none;
+  transform: translate3d(calc(var(--mx) * -10px), calc(var(--my) * -8px), 0);
+  transition: transform 0.25s ease-out;
+}
+
+.scene3d__type-line {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: clamp(3.3rem, 5.4vw, 4.7rem);
+  line-height: 0.94;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+.scene3d__type-line--solid {
+  color: rgba(255, 255, 255, 0.07);
+}
+.scene3d__type-line--outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(0, 207, 255, 0.20);
+}
+.scene3d__type-line--glow {
+  background: linear-gradient(90deg, rgba(0, 207, 255, 0.14), rgba(167, 139, 250, 0.16));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ══════════════════════════════════════════════════
+   3D PENDULUM JV EMBLEM — Deterministic Center Pivot
+   ══════════════════════════════════════════════════ */
+
+.scene3d__pendulum-anchor {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 12;
+  perspective: 1000px;
+}
+
+.scene3d__pivot-node {
+  width: 12px;
+  height: 6px;
+  border-radius: 0 0 8px 8px;
+  background: linear-gradient(90deg, var(--cyan), #a78bfa);
+  box-shadow: 0 0 12px rgba(0, 207, 255, 0.85);
+}
+
+.scene3d__pendulum-arm {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+  cursor: pointer;
+  animation: pendulumSway 5.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.scene3d__pendulum-arm.is-kicked {
+  animation: pendulumKick 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.scene3d__cord {
+  width: 2px;
+  height: 110px;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 207, 255, 0.9),
+    rgba(255, 255, 255, 0.65) 55%,
+    rgba(117, 71, 232, 0.95)
+  );
+  box-shadow: 0 0 10px rgba(0, 207, 255, 0.45);
+}
+
+.scene3d__clasp {
+  width: 16px;
+  height: 10px;
+  border-radius: 4px 4px 2px 2px;
+  background: linear-gradient(135deg, #273b6d, #0f1d40);
+  border: 1px solid rgba(0, 207, 255, 0.55);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  margin-bottom: -2px;
+  z-index: 2;
+}
+
+.scene3d__pendant {
+  position: relative;
+  width: 210px;
+  height: 168px;
+  border-radius: 30px;
+  background: linear-gradient(
+    145deg,
+    rgba(15, 31, 74, 0.95) 0%,
+    rgba(6, 16, 42, 0.98) 55%,
+    rgba(14, 18, 52, 0.96) 100%
+  );
+  border: 1.5px solid rgba(0, 207, 255, 0.40);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.22),
+    inset 0 -10px 24px rgba(117, 71, 232, 0.25),
+    0 24px 48px rgba(0, 0, 0, 0.65),
+    0 0 36px rgba(0, 207, 255, 0.24);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  overflow: hidden;
+  transform:
+    rotateY(calc(var(--mx) * 14deg))
+    rotateX(calc(var(--my) * -12deg));
+  transition: transform 0.2s ease-out, box-shadow 0.25s ease;
+}
+
+.scene3d__pendulum-arm:hover .scene3d__pendant {
+  border-color: rgba(0, 207, 255, 0.72);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.3),
+    inset 0 -10px 28px rgba(117, 71, 232, 0.35),
+    0 28px 56px rgba(0, 0, 0, 0.7),
+    0 0 50px rgba(0, 207, 255, 0.38);
+}
+
+.scene3d__pendant-rim {
+  position: absolute;
+  inset: 5px;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+
+.scene3d__pendant-sheen {
+  position: absolute;
+  top: -50%;
+  left: -75%;
+  width: 55%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.14),
+    transparent
+  );
+  transform: rotate(28deg);
+  animation: glassSheen 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.scene3d__pendant-inner {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 3;
+}
+
+.scene3d__jv-logo {
+  width: 174px;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  object-fit: contain;
+  display: block;
+  filter:
+    drop-shadow(0 0 14px rgba(0, 207, 255, 0.75))
+    drop-shadow(0 0 32px rgba(117, 71, 232, 0.42))
+    drop-shadow(0 8px 16px rgba(0, 0, 0, 0.5));
+}
+
+.scene3d__pendant-glow {
+  position: absolute;
+  bottom: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 150px;
+  height: 30px;
+  background: radial-gradient(ellipse, rgba(0, 207, 255, 0.55), transparent 72%);
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+/* ══════════════════════════════════════════════════
+   EXTRA 3D TECHNOLOGY OBJECTS (CSS Preserve-3D)
+   ══════════════════════════════════════════════════ */
+
+/* 1. Rotating 3D Glassmorphic Code Cube */
+.scene3d__cube-orbit {
+  position: absolute;
+  top: 12%;
+  left: 9%;
+  perspective: 700px;
+  z-index: 9;
+  transform: translate3d(calc(var(--mx) * 14px), calc(var(--my) * 14px), 0);
+  transition: transform 0.25s ease-out;
+}
+
+.scene3d__cube {
+  --cube-half: 28px;
+  position: relative;
+  width: 56px;
+  height: 56px;
+  transform-style: preserve-3d;
+  animation: cubeSpin 13s linear infinite;
+}
+
+.scene3d__cube-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  background: rgba(7, 27, 73, 0.72);
+  border: 1px solid rgba(0, 207, 255, 0.45);
+  box-shadow: inset 0 0 14px rgba(0, 207, 255, 0.22);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 0.75rem;
+  color: var(--cyan);
+}
+
+.scene3d__cube-face--front  { transform: translateZ(var(--cube-half)); }
+.scene3d__cube-face--back   { transform: rotateY(180deg) translateZ(var(--cube-half)); color: #c4b5fd; border-color: rgba(117, 71, 232, 0.5); }
+.scene3d__cube-face--right  { transform: rotateY(90deg) translateZ(var(--cube-half)); color: var(--teal); border-color: rgba(8, 185, 157, 0.5); }
+.scene3d__cube-face--left   { transform: rotateY(-90deg) translateZ(var(--cube-half)); }
+.scene3d__cube-face--top    { transform: rotateX(90deg) translateZ(var(--cube-half)); color: #c4b5fd; }
+.scene3d__cube-face--bottom { transform: rotateX(-90deg) translateZ(var(--cube-half)); }
+
+/* 2. 3D Holographic Code Terminal & Mobile Telemetry Cards */
+.scene3d__holo-card {
+  position: absolute;
+  border-radius: 14px;
+  background: rgba(9, 25, 66, 0.68);
+  border: 1px solid rgba(0, 207, 255, 0.28);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  padding: 0.7rem 0.85rem;
+  z-index: 8;
+}
+
+.scene3d__holo-card--code {
+  top: 13%;
+  right: 7%;
+  width: 126px;
+  transform:
+    perspective(800px)
+    rotateY(-18deg)
+    rotateX(8deg)
+    translate3d(calc(var(--mx) * 18px), calc(var(--my) * 14px), 0);
+  animation: holoFloatA 4.8s ease-in-out infinite;
+}
+
+.scene3d__holo-top {
+  display: flex;
+  align-items: center;
+  gap: 0.28rem;
+  margin-bottom: 0.55rem;
+}
+.scene3d__dot { width: 6px; height: 6px; border-radius: 50%; }
+.scene3d__dot--cyan   { background: var(--cyan); }
+.scene3d__dot--purple { background: var(--purple); }
+.scene3d__dot--teal   { background: var(--teal); }
+.scene3d__holo-ico { margin-left: auto; color: var(--cyan); }
+
+.scene3d__code-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.scene3d__code-lines span {
+  height: 4px;
+  border-radius: 4px;
+  display: block;
+}
+.scene3d__code-lines .c-cyan   { background: rgba(0, 207, 255, 0.72); }
+.scene3d__code-lines .c-purple { background: rgba(167, 139, 250, 0.72); }
+.scene3d__code-lines .c-white  { background: rgba(255, 255, 255, 0.35); }
+.scene3d__code-lines .c-teal   { background: rgba(8, 185, 157, 0.72); }
+
+.scene3d__holo-card--mobile {
+  bottom: 22%;
+  right: 7%;
+  width: 124px;
+  border-color: rgba(117, 71, 232, 0.34);
+  transform:
+    perspective(800px)
+    rotateY(-16deg)
+    rotateX(-6deg)
+    translate3d(calc(var(--mx) * 16px), calc(var(--my) * 12px), 0);
+  animation: holoFloatB 5.2s 0.8s ease-in-out infinite;
+}
+
+.scene3d__mobile-hdr {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-heading);
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 0.55rem;
+}
+.scene3d__mobile-hdr svg { color: var(--teal); }
+
+.scene3d__bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.32rem;
+  height: 30px;
+}
+.scene3d__bars i {
+  flex: 1;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(180deg, var(--cyan), var(--purple));
+  display: block;
+}
+
+/* 3. Isometric Stacked Enterprise Cloud Plates */
+.scene3d__iso-stack {
+  position: absolute;
+  bottom: 22%;
+  left: 9%;
+  width: 68px;
+  height: 76px;
+  perspective: 600px;
+  z-index: 8;
+  transform: translate3d(calc(var(--mx) * 15px), calc(var(--my) * 15px), 0);
+  animation: holoFloatA 5.4s 0.4s ease-in-out infinite;
+}
+
+.scene3d__iso-plate {
+  position: absolute;
+  left: 50%;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateX(-50%) rotateX(60deg) rotateZ(-45deg);
+  backdrop-filter: blur(8px);
+}
+.scene3d__iso-plate--1 {
+  top: 0;
+  background: rgba(0, 207, 255, 0.18);
+  border: 1px solid rgba(0, 207, 255, 0.6);
+  color: var(--cyan);
+  z-index: 3;
+  box-shadow: 0 8px 18px rgba(0, 207, 255, 0.2);
+}
+.scene3d__iso-plate--2 {
+  top: 16px;
+  background: rgba(117, 71, 232, 0.18);
+  border: 1px solid rgba(117, 71, 232, 0.55);
+  color: #c4b5fd;
+  z-index: 2;
+}
+.scene3d__iso-plate--3 {
+  top: 32px;
+  background: rgba(8, 185, 157, 0.18);
+  border: 1px solid rgba(8, 185, 157, 0.55);
+  color: var(--teal);
+  z-index: 1;
+}
+
+/* ── Floating Service Chips ── */
+.scene3d__chip {
+  position: absolute;
+  font-family: var(--font-heading);
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.34rem 0.72rem;
+  border-radius: 50px;
+  white-space: nowrap;
+  z-index: 15;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  letter-spacing: 0.02em;
+}
+.scene3d__chip--cyan   { background: rgba(0, 207, 255, 0.13); border: 1px solid rgba(0, 207, 255, 0.35); color: var(--cyan); }
+.scene3d__chip--teal   { background: rgba(8, 185, 157, 0.14); border: 1px solid rgba(8, 185, 157, 0.35); color: var(--teal); }
+.scene3d__chip--purple { background: rgba(117, 71, 232, 0.17); border: 1px solid rgba(117, 71, 232, 0.38); color: #c4b5fd; }
+
+.scene3d__chip--1 { top: 44%;   left: 5%;  animation: chipBob 4.2s 0.0s ease-in-out infinite; }
+.scene3d__chip--2 { top: 44%;   right: 5%; animation: chipBob 4.2s 0.7s ease-in-out infinite; }
+.scene3d__chip--3 { bottom: 13%; left: 16%; animation: chipBob 4.2s 1.4s ease-in-out infinite; }
+.scene3d__chip--4 { bottom: 13%; right: 16%; animation: chipBob 4.2s 2.1s ease-in-out infinite; }
+
+/* ── Bottom Micro Caption (Reel 2 Motif) ── */
+.scene3d__caption {
+  position: absolute;
+  bottom: 4.5%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  white-space: nowrap;
+  z-index: 14;
+  padding: 0.28rem 0.85rem;
+  border-radius: 50px;
+  background: rgba(4, 10, 28, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.scene3d__caption span {
+  font-family: var(--font-heading);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.62);
+}
+.scene3d__caption-dot { color: var(--cyan) !important; }
+.scene3d__caption-sep { color: rgba(255, 255, 255, 0.22) !important; }
+.scene3d__caption-open { color: var(--cyan) !important; }
+
+/* ══════════════════════════════════════════════════
+   ANIMATIONS
+   ══════════════════════════════════════════════════ */
+
+@keyframes auraPulse3d {
+  0%, 100% { opacity: 0.75; transform: translate(-50%, -50%) scale(1); }
+  50%      { opacity: 1;    transform: translate(-50%, -50%) scale(1.1); }
+}
+
+@keyframes pendulumSway {
+  0%, 100% { transform: rotateZ(-2.4deg); }
+  50%      { transform: rotateZ(2.4deg); }
+}
+
+@keyframes pendulumKick {
+  0%   { transform: rotateZ(0deg); }
+  20%  { transform: rotateZ(-7deg); }
+  45%  { transform: rotateZ(5.5deg); }
+  70%  { transform: rotateZ(-3deg); }
+  88%  { transform: rotateZ(1.5deg); }
+  100% { transform: rotateZ(-2.4deg); }
+}
+
+@keyframes glassSheen {
+  0%, 40%  { left: -85%; }
+  65%, 100% { left: 140%; }
+}
+
+@keyframes cubeSpin {
+  0%   { transform: rotateX(18deg) rotateY(0deg); }
+  100% { transform: rotateX(18deg) rotateY(360deg); }
+}
+
+@keyframes holoFloatA {
+  0%, 100% { margin-top: 0; }
+  50%      { margin-top: -8px; }
+}
+
+@keyframes holoFloatB {
+  0%, 100% { margin-bottom: 0; }
+  50%      { margin-bottom: 8px; }
+}
+
+@keyframes chipBob {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50%      { transform: translate3d(0, -6px, 0); }
+}
+
+/* ══════════════════════════════════════════════════
+   MOBILE VARIANT (≤ 640px)
+   ══════════════════════════════════════════════════ */
+
+.scene3d--mobile {
+  height: 310px;
+  border-radius: 22px;
+}
+
+.scene3d--mobile .scene3d__cord {
+  height: 46px;
+}
+
+.scene3d--mobile .scene3d__pendant {
+  width: 172px;
+  height: 132px;
+  border-radius: 24px;
+  padding: 0.75rem;
+}
+
+.scene3d--mobile .scene3d__jv-logo {
+  width: 142px;
+}
+
+.scene3d--mobile .scene3d__type-line {
+  font-size: clamp(2.1rem, 11vw, 3rem);
+}
+
+.scene3d--mobile .scene3d__cube-orbit {
+  top: 10%;
+  left: 6%;
+}
+
+.scene3d--mobile .scene3d__cube {
+  --cube-half: 18px;
+  width: 36px;
+  height: 36px;
+}
+.scene3d--mobile .scene3d__cube-face {
+  font-size: 0.56rem;
+  border-radius: 7px;
+}
+
+.scene3d--mobile .scene3d__holo-card--code {
+  top: 10%;
+  right: 5%;
+  width: 84px;
+  padding: 0.45rem 0.55rem;
+}
+
+.scene3d--mobile .scene3d__iso-stack {
+  bottom: 22%;
+  left: 5%;
+  transform: scale(0.75);
+}
+
+.scene3d--mobile .scene3d__holo-card--mobile {
+  bottom: 22%;
+  right: 5%;
+  width: 86px;
+  padding: 0.45rem 0.55rem;
+}
+
+.scene3d--mobile .scene3d__mobile-hdr span {
+  font-size: 0.52rem;
+}
+
+.scene3d--mobile .scene3d__chip {
+  font-size: 0.56rem;
+  padding: 0.24rem 0.56rem;
+}
+.scene3d--mobile .scene3d__chip--1 { top: 43%; left: 3%; }
+.scene3d--mobile .scene3d__chip--2 { top: 43%; right: 3%; }
+.scene3d--mobile .scene3d__chip--3 { display: none; }
+.scene3d--mobile .scene3d__chip--4 { display: none; }
+
+.scene3d--mobile .scene3d__caption {
+  bottom: 3.5%;
+  padding: 0.22rem 0.7rem;
+}
+.scene3d--mobile .scene3d__caption span {
+  font-size: 0.5rem;
+}
+
+@media (max-width: 1140px) {
+  .scene3d {
+    height: 470px;
+  }
+  .scene3d__cord { height: 88px; }
+  .scene3d__pendant { width: 188px; height: 150px; }
+  .scene3d__jv-logo { width: 154px; }
+}
+
+@media (max-width: 390px) {
+  .scene3d--mobile {
+    height: 280px;
+  }
+  .scene3d--mobile .scene3d__cord { height: 36px; }
+  .scene3d--mobile .scene3d__pendant { width: 150px; height: 116px; }
+  .scene3d--mobile .scene3d__jv-logo { width: 124px; }
+  .scene3d--mobile .scene3d__iso-stack,
+  .scene3d--mobile .scene3d__holo-card--mobile {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene3d__pendulum-arm,
+  .scene3d__cube,
+  .scene3d__holo-card--code,
+  .scene3d__holo-card--mobile,
+  .scene3d__iso-stack,
+  .scene3d__chip,
+  .scene3d__pendant-sheen {
+    animation: none !important;
+  }
+}
