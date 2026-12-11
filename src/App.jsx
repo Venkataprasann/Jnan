@@ -4,6 +4,8 @@ import './index.css';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
+import Preloader from './components/Preloader';
+import ScrollHUD from './components/ScrollHUD';
 import Home from './pages/Home';
 import AboutPage from './pages/AboutPage';
 import ServicesPage from './pages/ServicesPage';
@@ -22,6 +24,8 @@ function ScrollToTop() {
 export default function App() {
   return (
     <Router>
+      <Preloader />
+      <ScrollHUD />
       <ScrollToTop />
       <Navbar />
       <main id="main-content">

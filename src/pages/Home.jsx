@@ -1,10 +1,12 @@
 import { useEffect } from 'react';
 import HeroSection from '../components/HeroSection';
+import SplitShowcaseSection from '../components/SplitShowcaseSection';
 import ServicesSection from '../components/ServicesSection';
-import TechStackSection from '../components/TechStackSection';
+import BuildTimelapseSection from '../components/BuildTimelapseSection';
 import AboutSection from '../components/AboutSection';
-import HowWeWorkSection from '../components/HowWeWorkSection';
+import TechStackSection from '../components/TechStackSection';
 import WhyUsSection from '../components/WhyUsSection';
+import HowWeWorkSection from '../components/HowWeWorkSection';
 import CTASection from '../components/CTASection';
 import ContactSection from '../components/ContactSection';
 import { useFadeIn } from '../hooks/useFadeIn';
@@ -19,11 +21,13 @@ export default function Home() {
   return (
     <>
       <HeroSection />
+      <SplitShowcaseSection />
       <ServicesSection />
-      <TechStackSection />
+      <BuildTimelapseSection />
       <AboutSection />
-      <HowWeWorkSection />
+      <TechStackSection />
       <WhyUsSection />
+      <HowWeWorkSection />
       <CTASection />
       <ContactSection />
     </>

@@ -1,4 +1,5 @@
 import { WHY_CHOOSE_US } from '../data/companyData';
+import { handleTiltMove, handleTiltLeave } from '../utils/cardTilt';
 import './WhyUsSection.css';
 
 export default function WhyUsSection() {
@@ -20,6 +21,8 @@ export default function WhyUsSection() {
           {WHY_CHOOSE_US.map(({ icon: Icon, color, title, desc }, i) => (
             <div
               key={title}
+              onMouseMove={handleTiltMove}
+              onMouseLeave={handleTiltLeave}
               className={`whyus__card fade-in fade-in-delay-${i + 1}`}
             >
               <div className={`whyus__icon whyus__icon--${color}`}>

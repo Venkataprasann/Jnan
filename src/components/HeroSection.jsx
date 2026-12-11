@@ -2,14 +2,16 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { COMPANY_INFO, HERO_PILLARS } from '../data/companyData';
 import HeroScene3D from './HeroScene3D';
+import HeroWebGLCanvas from './HeroWebGLCanvas';
 import './HeroSection.css';
 
 export default function HeroSection() {
   return (
     <section className="hero" aria-label="Hero">
-      {/* ── Background Layer ── */}
+      {/* ── Background Layer (Real-Time Three.js WebGL 3D Architecture + Ambient Lighting) ── */}
       <div className="hero__bg" aria-hidden="true">
         <div className="hero__bg-base" />
+        <HeroWebGLCanvas />
         <svg className="hero__bg-grid" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <defs>
             <pattern id="heroGrid" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse">

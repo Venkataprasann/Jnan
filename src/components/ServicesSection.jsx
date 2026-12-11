@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Sparkles } from 'lucide-react';
 import { SERVICES_LIST } from '../data/companyData';
+import { handleTiltMove, handleTiltLeave } from '../utils/cardTilt';
 import './ServicesSection.css';
 
 export default function ServicesSection() {
@@ -31,6 +32,8 @@ export default function ServicesSection() {
               <article
                 key={id}
                 id={id}
+                onMouseMove={handleTiltMove}
+                onMouseLeave={handleTiltLeave}
                 className={`services__card services__card--${accent} fade-in`}
                 style={{ transitionDelay: `${(index % 4) * 0.08}s` }}
               >

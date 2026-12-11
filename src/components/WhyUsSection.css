@@ -19,6 +19,12 @@
 }
 
 .whyus__card {
+  --rx: 0deg;
+  --ry: 0deg;
+  --mx: 50%;
+  --my: 50%;
+  position: relative;
+  overflow: hidden;
   background: var(--white);
   border-radius: var(--radius-lg);
   padding: 1.75rem 1.375rem;
@@ -26,10 +32,27 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  transition: transform var(--transition), box-shadow var(--transition);
+  transition: transform 0.2s ease-out, box-shadow var(--transition);
 }
 
-.whyus__card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+.whyus__card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(220px circle at var(--mx) var(--my), rgba(117, 71, 232, 0.10), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.whyus__card:hover::before {
+  opacity: 1;
+}
+
+.whyus__card:hover {
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-6px);
+  box-shadow: var(--shadow-md);
+}
 
 .whyus__icon {
   width: 52px;

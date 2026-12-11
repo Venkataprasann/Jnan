@@ -1,0 +1,53 @@
+/* Top Laser Scroll Progress Rail + Desktop Ambient Cursor Glow */
+
+.scroll-rail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 1200;
+  pointer-events: none;
+  background: transparent;
+}
+
+.scroll-rail__fill {
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--cyan) 0%, var(--purple) 60%, var(--teal) 100%);
+  box-shadow: 0 0 10px rgba(0, 207, 255, 0.75);
+}
+
+.cursor-aura {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 997;
+  opacity: 0;
+  background: radial-gradient(
+    circle,
+    rgba(0, 207, 255, 0.08) 0%,
+    rgba(117, 71, 232, 0.05) 45%,
+    transparent 72%
+  );
+  transition: opacity 0.35s ease;
+  will-change: transform;
+}
+
+@media (hover: none), (max-width: 768px) {
+  .cursor-aura {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-aura {
+    display: none;
+  }
+}
